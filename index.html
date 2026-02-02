@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LL(1) Parser Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <header>
+            <h1>LL(1) Parser Simulator</h1>
+            <p>An educational tool for compiler theory</p>
+        </header>
+
+        <main>
+            <section id="input-section">
+                <div class="card">
+                    <h2>Grammar Input</h2>
+                    <textarea id="grammar-input" placeholder="Enter grammar here...
+E  -> T E'
+E' -> + T E' | ε
+T  -> F T'
+T' -> * F T' | ε
+F  -> ( E ) | id"></textarea>
+                    <div class="controls">
+                        <button id="parse-grammar-btn" class="primary">Compute Tables</button>
+                    </div>
+                    <div id="grammar-error" class="error-message hidden"></div>
+                </div>
+
+                <div class="card">
+                    <h2>Parser Simulation</h2>
+                    <div class="flex-row">
+                        <input type="text" id="input-string" placeholder="Enter input string (e.g., id + id * id)">
+                        <button id="reset-parser-btn">Reset</button>
+                        <button id="step-parser-btn" class="primary" disabled>Step</button>
+                        <button id="auto-parser-btn" disabled>Auto-run</button>
+                    </div>
+                    <div id="simulation-error" class="error-message hidden"></div>
+                </div>
+            </section>
+
+            <section id="tables-section">
+                <div class="card">
+                    <h2>FIRST & FOLLOW Sets</h2>
+                    <div id="first-follow-container"></div>
+                </div>
+                <div class="card">
+                    <h2>LL(1) Parsing Table</h2>
+                    <div id="parse-table-container"></div>
+                </div>
+            </section>
+
+            <section id="visualization-section">
+                <div class="card">
+                    <h2>Parser State</h2>
+                    <div class="state-container">
+                        <div class="state-item">
+                            <h3>Stack</h3>
+                            <div id="stack-view"></div>
+                        </div>
+                        <div class="state-item">
+                            <h3>Input Buffer</h3>
+                            <div id="input-buffer-view"></div>
+                        </div>
+                        <div class="state-item">
+                            <h3>Current Action</h3>
+                            <div id="action-view"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card full-width">
+                    <h2>Parse Tree</h2>
+                    <div id="tree-container">
+                        <svg id="tree-svg"></svg>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- d3-hierarchy for tree layout -->
+    <script type="module">
+        import { hierarchy, tree } from "https://cdn.jsdelivr.net/npm/d3-hierarchy@3/+esm";
+        window.d3 = { hierarchy, tree };
+    </script>
+    <script type="module" src="./dist/index.js"></script>
+</body>
+
+</html>
